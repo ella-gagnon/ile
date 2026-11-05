@@ -3,6 +3,10 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 public class WorldBorder : MonoBehaviour
 {
+    public bool BottomLeft = true;
+    public bool TopLeft = true;
+    public bool TopRight = true;
+    public bool BottomRight = true;
     void Awake()
     {
         Bounds b = GetComponent<SpriteRenderer>().bounds; // world space

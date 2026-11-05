@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 0dd14af650af0b2a19c039448d456218
+guid: 5c69982956f9ad4e6bdd60c211558e77
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8598086005520390035
-    second: Character front view _0
+      213: 5044791289390959937
+    second: Champignon-Petit_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Character front view _0
+      name: Champignon-Petit_0
       rect:
         serializedVersion: 2
-        x: 608
-        y: 84
-        width: 396
-        height: 982
+        x: 267
+        y: 0
+        width: 296
+        height: 372
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d6823b425567da880800000000000000
-      internalID: -8598086005520390035
+      spriteID: 14d022203f2b20640800000000000000
+      internalID: 5044791289390959937
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Character front view _0: -8598086005520390035
+      Champignon-Petit_0: 5044791289390959937
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
