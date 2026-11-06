@@ -1,6 +1,8 @@
 using UnityEngine;
 
-public class Pickup
+public interface Pickup
 {
-    
+    public void OnClick(Clickable obj);
+    public void OnPickup();
+    public void OnPutDown();
 }

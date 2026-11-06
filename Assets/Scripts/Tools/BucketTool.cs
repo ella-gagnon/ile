@@ -1,6 +1,8 @@
 using UnityEngine;
 
-public class BucketTool : MonoBehaviour
+
+[RequireComponent(typeof(SpriteRenderer))]
+public class BucketTool : MonoBehaviour, Pickup
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -12,5 +14,20 @@ public class BucketTool : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void OnClick(Clickable obj)
+    {
+        
+    }
+
+    public void OnPickup()
+    {
+
+    }
+
+    public void OnPutDown()
+    {
+
     }
 }

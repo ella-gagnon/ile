@@ -1,16 +1,20 @@
 using UnityEngine;
 
-public class Holder : MonoBehaviour
+public class HeldItemManager
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static HeldItemManager Instance { get; private set; }
+
+    private Pickup heldObject = null;
+
+    void Awake() => Instance = this;
+    
+    public void setHeldObject(Pickup obj)
     {
-        
+        heldObject = obj;
     }
 
-    // Update is called once per frame
-    void Update()
+    public Pickup getHeldObject()
     {
-        
+        return heldObject;
     }
 }
