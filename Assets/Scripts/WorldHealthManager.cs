@@ -102,7 +102,7 @@ public class WorldHealthManager : MonoBehaviour
 
             Queue(o, decayCurve.Evaluate(o.Level / 100f) * dt);
 
-            if (o.Level >= spreadThreshold)
+            if (o.CanSpread && o.Level >= spreadThreshold)
             {
                 float intensity = o.Level / 100f;
                 QueryRadius(o.Position, spreadRadius, queryBuffer);

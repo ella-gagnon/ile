@@ -10,11 +10,15 @@ public class PlayerIgnition : MonoBehaviour
     [SerializeField] float rampSeconds = 180f;
     [SerializeField] float ignitionDamage = 15f;
 
+    [SerializeField] int maxTotalIgnitions = 15;
+    int totalIgnitions;
+
     readonly List<DestructibleObject> buffer = new();
     float timeInArea, timer;
 
     void Update()
     {
+        if (totalIgnitions >= maxTotalIgnitions) { enabled = false; return; }
         timeInArea += Time.deltaTime;
         if (timeInArea < gracePeriod) return;
 
@@ -25,9 +29,10 @@ public class PlayerIgnition : MonoBehaviour
         timer = Mathf.Lerp(startInterval, minInterval, t);
 
         WorldHealthManager.Instance.QueryRadius(transform.position, radius, buffer);
-        buffer.RemoveAll(o => o.Level > 0f);          // only ignite untouched objects
+        buffer.RemoveAll(o => o.Level > 0f || !o.CanSpread);
         if (buffer.Count == 0) return;
 
         buffer[Random.Range(0, buffer.Count)].AddDamage(ignitionDamage);
+        totalIgnitions++;
     }
 }
