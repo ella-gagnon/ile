@@ -3,10 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 public class WorldBorder : MonoBehaviour
 {
-    public bool BottomLeft = true;
-    public bool TopLeft = true;
-    public bool TopRight = true;
-    public bool BottomRight = true;
+    public bool isTrigger = true;
     void Awake()
     {
         Bounds b = GetComponent<SpriteRenderer>().bounds; // world space
@@ -17,5 +14,6 @@ public class WorldBorder : MonoBehaviour
 
         var edge = gameObject.AddComponent<EdgeCollider2D>();
         edge.points = new[] { bl, tl, tr, br, bl };
+        edge.isTrigger = isTrigger;
     }
 }

@@ -19,6 +19,8 @@ public class DestructibleObject : MonoBehaviour
     public bool IsRestored { get; private set; }
     public Vector2 Position { get; private set; }
 
+    public float World = 0;
+
     [Header("Behavior")]
     [SerializeField] bool canSpread = true;      // damages neighbors once past the spread threshold
     [SerializeField] bool canBeHealed = true;    // buckets etc. have no effect when false

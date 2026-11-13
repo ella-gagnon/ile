@@ -6,7 +6,10 @@ public class RandomCloner : MonoBehaviour
     public List<GameObject> options = new List<GameObject>();
     public GameObject AreaObject;
     public Transform Parent;
-    private EdgeCollider2D Area;
+
+    // World-space outline of the spawn area, built once in Start
+    private Vector2[] areaPoints;
+    private Vector2 areaMin, areaMax;
 
     private List<Vector2> placed = new List<Vector2>();
 
@@ -15,38 +18,97 @@ public class RandomCloner : MonoBehaviour
     public int MaxAttempts = 100;
     public float Spacing = 1f;
     public float Padding = 0.5f;   // keep-out distance from the edges, in world units
-    private float MaxRotation = 4f;
+    private float MaxRotation = 0f;
     private float MinScale = 0.8f;
     private float MaxScale = 1.1f;
 
     void Start()
     {
-        Area = AreaObject.GetComponentsInChildren<EdgeCollider2D>(true)[0];
+        if (!BuildArea()) return;
+
         if (RunOnStart && Count > 0)
         {
             Debug.Log("Creating " + Count + " objects:");
             for (int i = 0; i < Count; i++)
             {
-                Teleport();
+                if (!Teleport())
+                {
+                    Debug.LogWarning("Couldn't find a free spot for object " + i + "; stopping.");
+                    return;
+                }
                 if (!Clone()) return;
                 Debug.Log("Placed object " + i);
             }
         }
     }
 
+    // Reads the EdgeCollider2D or BoxCollider2D under AreaObject and converts it
+    // to a world-space polygon. Edge colliders take priority if both exist.
+    bool BuildArea()
+    {
+        if (AreaObject == null)
+        {
+            Debug.LogError("RandomCloner: AreaObject is not assigned.", this);
+            return false;
+        }
+
+        EdgeCollider2D edge = AreaObject.GetComponentInChildren<EdgeCollider2D>(true);
+        BoxCollider2D box = AreaObject.GetComponentInChildren<BoxCollider2D>(true);
+
+        if (edge != null)
+        {
+            Vector2[] local = edge.points;
+            areaPoints = new Vector2[local.Length];
+            for (int i = 0; i < local.Length; i++)
+                areaPoints[i] = edge.transform.TransformPoint(local[i] + edge.offset);
+        }
+        else if (box != null)
+        {
+            Vector2 h = box.size * 0.5f;
+            Vector2 o = box.offset;
+            Transform t = box.transform;
+            areaPoints = new Vector2[]
+            {
+                t.TransformPoint(o + new Vector2(-h.x, -h.y)),
+                t.TransformPoint(o + new Vector2( h.x, -h.y)),
+                t.TransformPoint(o + new Vector2( h.x,  h.y)),
+                t.TransformPoint(o + new Vector2(-h.x,  h.y)),
+            };
+        }
+        else
+        {
+            Debug.LogError("RandomCloner: no EdgeCollider2D or BoxCollider2D found under AreaObject.", this);
+            return false;
+        }
+
+        if (areaPoints.Length < 3)
+        {
+            Debug.LogError("RandomCloner: the area needs at least 3 points.", this);
+            return false;
+        }
+
+        // Bounding box of the polygon, used for picking random candidate points
+        areaMin = areaMax = areaPoints[0];
+        foreach (Vector2 p in areaPoints)
+        {
+            areaMin = Vector2.Min(areaMin, p);
+            areaMax = Vector2.Max(areaMax, p);
+        }
+        return true;
+    }
+
     // Moves this object to a random point inside the area.
     bool Teleport()
     {
-        if (Area == null) return false;
-        Bounds b = Area.bounds;
+        if (areaPoints == null) return false;
         for (int i = 0; i < MaxAttempts; i++)
         {
             Vector2 p = new Vector2(
-                Random.Range(b.min.x, b.max.x),
-                Random.Range(b.min.y, b.max.y)
-                );
+                Random.Range(areaMin.x, areaMax.x),
+                Random.Range(areaMin.y, areaMax.y)
+            );
 
-            if (IsInsideEdges(p) && IsFree(p) && FarFromEdges(p))
+            if (IsInsideArea(p) && IsFree(p) && FarFromEdges(p))
             {
                 transform.position = new Vector3(p.x, p.y, transform.position.z);
                 return true;
@@ -68,7 +130,6 @@ public class RandomCloner : MonoBehaviour
         Quaternion rot = Quaternion.Euler(0f, 0f, Random.Range(-MaxRotation, MaxRotation));
         GameObject clone = Instantiate(prefab, transform.position, rot, Parent);
 
-        
         float s = Random.Range(MinScale, MaxScale);
         clone.transform.localScale = prefab.transform.localScale * s;
 
@@ -84,16 +145,16 @@ public class RandomCloner : MonoBehaviour
         return true;
     }
 
-    bool IsInsideEdges(Vector2 point)
+    // Standard point-in-polygon (ray casting) against the world-space outline
+    bool IsInsideArea(Vector2 point)
     {
-        Vector2[] local = Area.points;
-        int n = local.Length;
+        int n = areaPoints.Length;
         bool inside = false;
 
         for (int i = 0, j = n - 1; i < n; j = i++)
         {
-            Vector2 a = Area.transform.TransformPoint(local[i] + Area.offset);
-            Vector2 c = Area.transform.TransformPoint(local[j] + Area.offset);
+            Vector2 a = areaPoints[i];
+            Vector2 c = areaPoints[j];
 
             if ((a.y > point.y) != (c.y > point.y) &&
                 point.x < (c.x - a.x) * (point.y - a.y) / (c.y - a.y) + a.x)
@@ -107,15 +168,12 @@ public class RandomCloner : MonoBehaviour
     // True if p is at least Padding away from every edge segment.
     bool FarFromEdges(Vector2 p)
     {
-        Vector2[] local = Area.points;
-        int n = local.Length;
+        int n = areaPoints.Length;
         float minSqr = Padding * Padding;
 
         for (int i = 0, j = n - 1; i < n; j = i++)
         {
-            Vector2 a = Area.transform.TransformPoint(local[i] + Area.offset);
-            Vector2 b = Area.transform.TransformPoint(local[j] + Area.offset);
-            if (SqrDistToSegment(p, a, b) < minSqr) return false;
+            if (SqrDistToSegment(p, areaPoints[i], areaPoints[j]) < minSqr) return false;
         }
         return true;
     }
