@@ -116,10 +116,10 @@ TextureImporter:
       name: "Arbre de\u0301sechesse\u0301_0"
       rect:
         serializedVersion: 2
-        x: 252
-        y: 172
-        width: 762
-        height: 878
+        x: 0
+        y: 0
+        width: 760
+        height: 876
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

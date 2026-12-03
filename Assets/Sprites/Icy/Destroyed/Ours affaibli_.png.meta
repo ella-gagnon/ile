@@ -116,12 +116,12 @@ TextureImporter:
       name: Ours affaibli__0
       rect:
         serializedVersion: 2
-        x: 146
-        y: 221
-        width: 1326
-        height: 732
+        x: 0
+        y: 0
+        width: 1324
+        height: 778
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 9428c1651f33a5382907e51c81b1302c
     internalID: 0
     vertices: []
     indices: 

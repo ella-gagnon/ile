@@ -116,10 +116,10 @@ TextureImporter:
       name: "Fosse\u0301_0"
       rect:
         serializedVersion: 2
-        x: 136
-        y: 502
-        width: 1346
-        height: 799
+        x: 0
+        y: 0
+        width: 1343
+        height: 790
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

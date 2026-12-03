@@ -116,10 +116,10 @@ TextureImporter:
       name: "touffe de gazon desse\u0301ch.e_0"
       rect:
         serializedVersion: 2
-        x: 255
-        y: 253
-        width: 750
-        height: 681
+        x: 0
+        y: 0
+        width: 748
+        height: 679
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

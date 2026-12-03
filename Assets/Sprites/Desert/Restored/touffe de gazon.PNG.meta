@@ -5,9 +5,6 @@ TextureImporter:
   - first:
       213: -2911629272274054978
     second: touffe de gazon_0
-  - first:
-      213: -3688821999390746929
-    second: touffe de gazon_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -119,10 +116,10 @@ TextureImporter:
       name: touffe de gazon_0
       rect:
         serializedVersion: 2
-        x: 258
-        y: 250
+        x: 2
+        y: 0
         width: 744
-        height: 678
+        height: 676
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -133,28 +130,6 @@ TextureImporter:
       bones: []
       spriteID: eb0d9747a90d797d0800000000000000
       internalID: -2911629272274054978
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: touffe de gazon_1
-      rect:
-        serializedVersion: 2
-        x: 1005
-        y: 316
-        width: 12
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fc61bae8febaeccc0800000000000000
-      internalID: -3688821999390746929
       vertices: []
       indices: 
       edges: []
@@ -174,7 +149,6 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       touffe de gazon_0: -2911629272274054978
-      touffe de gazon_1: -3688821999390746929
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

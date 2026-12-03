@@ -116,10 +116,10 @@ TextureImporter:
       name: "Buisson dess\xE9ch\xE9_0"
       rect:
         serializedVersion: 2
-        x: 200
-        y: 292
-        width: 854
-        height: 598
+        x: 0
+        y: 0
+        width: 852
+        height: 597
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

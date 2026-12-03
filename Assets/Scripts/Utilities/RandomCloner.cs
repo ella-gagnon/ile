@@ -18,9 +18,9 @@ public class RandomCloner : MonoBehaviour
     public int MaxAttempts = 100;
     public float Spacing = 1f;
     public float Padding = 0.5f;   // keep-out distance from the edges, in world units
-    private float MaxRotation = 0f;
-    private float MinScale = 0.8f;
-    private float MaxScale = 1.1f;
+    public float MaxRotation = 0f;
+    public float MinScale = 0.8f;
+    public float MaxScale = 1.1f;
 
     void Start()
     {

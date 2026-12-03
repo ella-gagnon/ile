@@ -5,9 +5,6 @@ TextureImporter:
   - first:
       213: 1887494081247492234
     second: Rocks_0
-  - first:
-      213: 2007986136508003152
-    second: Rocks_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -119,10 +116,10 @@ TextureImporter:
       name: Rocks_0
       rect:
         serializedVersion: 2
-        x: 169
-        y: 593
-        width: 1662
-        height: 906
+        x: 0
+        y: 0
+        width: 1660
+        height: 904
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -133,28 +130,6 @@ TextureImporter:
       bones: []
       spriteID: a88b864ddd9b13a10800000000000000
       internalID: 1887494081247492234
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Rocks_1
-      rect:
-        serializedVersion: 2
-        x: 745
-        y: 497
-        width: 274
-        height: 162
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 053f77c90cccddb10800000000000000
-      internalID: 2007986136508003152
       vertices: []
       indices: 
       edges: []
@@ -174,7 +149,6 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       Rocks_0: 1887494081247492234
-      Rocks_1: 2007986136508003152
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -116,10 +116,10 @@ TextureImporter:
       name: Arbre_0
       rect:
         serializedVersion: 2
-        x: 23
-        y: 12
-        width: 204
-        height: 226
+        x: 0
+        y: 15
+        width: 760
+        height: 828
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

@@ -116,10 +116,10 @@ TextureImporter:
       name: Building_0
       rect:
         serializedVersion: 2
-        x: 343
-        y: 502
-        width: 1298
-        height: 982
+        x: 0
+        y: 0
+        width: 1540
+        height: 1165
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

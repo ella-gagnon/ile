@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5575b20fa23f843389327d814d01433a
+guid: 05720f7191149fc54bb0f49eadc74bdf
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7506870301843588446
-    second: "\xC9tang dess\xE9ch\xE9_0"
+      213: -4151029585634079247
+    second: Clean pond_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\xC9tang dess\xE9ch\xE9_0"
+      name: Clean pond_0
       rect:
         serializedVersion: 2
-        x: 128
-        y: 320
-        width: 982
-        height: 598
+        x: 0
+        y: 0
+        width: 1500
+        height: 1000
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2aafeabcb3d32d790800000000000000
-      internalID: -7506870301843588446
+      spriteID: 1fdc420c5949466c0800000000000000
+      internalID: -4151029585634079247
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "\xC9tang dess\xE9ch\xE9_0": -7506870301843588446
+      Clean pond_0: -4151029585634079247
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

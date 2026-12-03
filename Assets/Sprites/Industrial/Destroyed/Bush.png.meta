@@ -116,10 +116,10 @@ TextureImporter:
       name: Bush_0
       rect:
         serializedVersion: 2
-        x: 245
-        y: 497
-        width: 1510
-        height: 1002
+        x: 0
+        y: 0
+        width: 1508
+        height: 1000
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

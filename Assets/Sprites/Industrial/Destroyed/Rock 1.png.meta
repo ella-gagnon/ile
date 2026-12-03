@@ -116,10 +116,10 @@ TextureImporter:
       name: Rock 1_0
       rect:
         serializedVersion: 2
-        x: 386
-        y: 496
-        width: 1228
-        height: 1003
+        x: 0
+        y: 0
+        width: 1226
+        height: 1001
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
